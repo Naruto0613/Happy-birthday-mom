@@ -168,6 +168,7 @@ export function loadSavedConfig(): GiftConfiguration {
             backgroundPhotoUrl: DEFAULT_MEMORIES_CONFIG.hero.backgroundPhotoUrl,
           },
           letter: { ...DEFAULT_MEMORIES_CONFIG.letter, ...legacyV2.letter },
+          finalSurprise: { ...DEFAULT_MEMORIES_CONFIG.finalSurprise, ...legacyV2.finalSurprise },
         };
       }
       const legacyV1Raw = localStorage.getItem(LEGACY_CONFIG_KEYS[1]);
@@ -185,6 +186,7 @@ export function loadSavedConfig(): GiftConfiguration {
           ambientAudioUrl: legacy.hero?.ambientAudioUrl ?? DEFAULT_MEMORIES_CONFIG.hero.ambientAudioUrl,
         },
         letter: { ...DEFAULT_MEMORIES_CONFIG.letter, ...legacy.letter },
+        finalSurprise: { ...DEFAULT_MEMORIES_CONFIG.finalSurprise, ...legacy.finalSurprise },
       };
     }
     const parsed = JSON.parse(raw) as Partial<GiftConfiguration>;
@@ -196,6 +198,7 @@ export function loadSavedConfig(): GiftConfiguration {
       memoryBox: { ...DEFAULT_MEMORIES_CONFIG.memoryBox, ...parsed.memoryBox },
       album: { ...DEFAULT_MEMORIES_CONFIG.album, ...parsed.album },
       voices: { ...DEFAULT_MEMORIES_CONFIG.voices, ...parsed.voices },
+      finalSurprise: { ...DEFAULT_MEMORIES_CONFIG.finalSurprise, ...parsed.finalSurprise },
     };
   } catch {
     return DEFAULT_MEMORIES_CONFIG;

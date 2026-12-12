@@ -155,6 +155,13 @@ export interface GiftConfiguration {
     subtitle: string;
     recordings: VoiceRecording[];
   };
+  finalSurprise: {
+    bloomImageUrl: string;
+    familyPhotoUrl?: string;
+    leadQuote: string;
+    birthdayLine: string;
+    signature: string;
+  };
 }
 
 export const HERO_STILL_LIFE = '/src/assets/images/hero_warm_still_life_1796995064045.jpg';
@@ -647,5 +654,12 @@ export const DEFAULT_MEMORIES_CONFIG: GiftConfiguration = {
         audioUrl: '',
       },
     ],
+  },
+  finalSurprise: {
+    bloomImageUrl: GARDENIA_BLOOM,
+    familyPhotoUrl: '/assets/aistudio/7_0ceed67c.jpg',
+    leadQuote: 'Хэрэв дахин сонгох боломж олдвол, би амьдрал бүрдээ ээжээрээ ганцхан таныгаа л сонгох байсан.',
+    birthdayLine: 'Төрсөн өдрийн мэнд хүргэе, Ээж ээ. Бүх зүйлд баярлалаа.',
+    signature: 'Үүрд хайртай, бүх сэтгэлээрээ',
   },
 };

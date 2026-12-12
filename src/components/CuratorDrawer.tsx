@@ -15,7 +15,7 @@ interface CuratorDrawerProps {
   onResetAll: () => void;
 }
 
-type TabId = 'opening' | 'letter' | 'media';
+type TabId = 'opening' | 'letter' | 'media' | 'surprise';
 
 const DrawerThumbnail: React.FC<{
   src?: string;
@@ -107,6 +107,22 @@ export const CuratorDrawer: React.FC<CuratorDrawerProps> = ({
       notify('ok', 'Арын хөгжим амжилттай орууллаа.');
     } catch {
       notify('err', 'Аудио файл оруулахад алдаа гарлаа.');
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const handleFinalPhotoUpload = async (file: File) => {
+    setIsUploading(true);
+    try {
+      const mediaId = await onUploadFile(file);
+      onUpdateConfig((prev) => ({
+        ...prev,
+        finalSurprise: { ...prev.finalSurprise, familyPhotoUrl: mediaId },
+      }));
+      notify('ok', 'Төгсгөлийн гэр бүлийн зураг амжилттай шинэчлэгдлээ.');
+    } catch {
+      notify('err', 'Зураг оруулахад алдаа гарлаа. Дахин оролдоно уу.');
     } finally {
       setIsUploading(false);
     }
@@ -231,6 +247,7 @@ export const CuratorDrawer: React.FC<CuratorDrawerProps> = ({
                   { id: 'opening', label: 'Эхлэл ба Хөгжим' },
                   { id: 'letter', label: 'Захидал' },
                   { id: 'media', label: 'Зургууд' },
+                  { id: 'surprise', label: 'Төгсгөлийн бэлэг' },
                 ] as { id: TabId; label: string }[]
               ).map((tab) => (
                 <button
@@ -557,6 +574,53 @@ export const CuratorDrawer: React.FC<CuratorDrawerProps> = ({
                 </>
               )}
 
+              {activeTab === 'surprise' && (
+                <>
+                  <div className="p-4 bg-[#EFE8DC]/70 border border-[#756354]/15 flex items-center gap-4">
+                    <DrawerThumbnail
+                      src={config.finalSurprise.familyPhotoUrl}
+                      alt="Гэр бүлийн зураг"
+                      className="w-20 h-20"
+                    />
+                    <div className="space-y-2.5">
+                      <p className="text-xs font-medium text-[#292724]">
+                        Төгсгөлийн гэр бүлийн хөрөг зураг
+                      </p>
+                      <label className="inline-flex items-center gap-2 px-4 py-2 bg-[#292724] text-[#F8F5EF] text-xs font-medium cursor-pointer">
+                        <Upload className="w-3.5 h-3.5 text-[#C6A875]" />
+                        <span>{isUploading ? 'Оруулж байна...' : 'Гэр бүлийн зураг оруулах'}</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="sr-only"
+                          onChange={(e) => {
+                            const f = e.target.files?.[0];
+                            e.target.value = '';
+                            if (f) void handleFinalPhotoUpload(f);
+                          }}
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-[#756354] mb-1.5">
+                      Төгсгөлийн эшлэл үг
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={config.finalSurprise.leadQuote}
+                      onChange={(e) =>
+                        onUpdateConfig((prev) => ({
+                          ...prev,
+                          finalSurprise: { ...prev.finalSurprise, leadQuote: e.target.value },
+                        }))
+                      }
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#FCF9F2] border border-[#756354]/25"
+                    />
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Footer actions */}
