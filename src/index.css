@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-ivory: #F8F5EF;
+  --color-cream: #EFE8DC;
+  --color-champagne: #C6A875;
+  --color-champagne-light: #D8BE8F;
+  --color-umber: #756354;
+  --color-charcoal: #292724;
+  --color-obsidian: #181614;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F8F5EF;
+    color: #292724;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle paper grain overlay using inline SVG noise for tactile warmth */
+.paper-grain {
+  background-image: radial-gradient(rgba(117, 99, 84, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Archival cotton paper texture */
+.letter-paper {
+  background-color: #FCF9F2;
+  background-image:
+    linear-gradient(to bottom, rgba(198, 168, 117, 0.04) 1px, transparent 1px),
+    radial-gradient(ellipse at 20% 0%, rgba(198, 168, 117, 0.08), transparent 60%);
+  background-size: 100% 34px, 100% 100%;
+}
+
+/* 3D Transform helpers for Envelope, Polaroids, Memory Box, and Book Pages */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.perspective-1600 {
+  perspective: 1600px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Reduced motion safeguard */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
