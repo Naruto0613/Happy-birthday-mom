@@ -113,7 +113,6 @@ export const Header: React.FC<HeaderProps> = ({ momName, onOpenPersonalize, show
     { href: '#gallery', label: 'Зурагнууд' },
     { href: '#videos', label: 'Видео' },
     { href: '#voices', label: 'Дуу хоолой' },
-    { href: '#surprise', label: 'Гэнэтийн бэлэг' },
   ];
 
   return (
@@ -225,7 +224,6 @@ const CHAPTERS = [
   { id: 'opening', label: 'Эхлэл' },
   { id: 'letter', label: 'Захидал' },
   { id: 'gallery', label: 'Гэрэл зураг' },
-  { id: 'surprise', label: 'Гэнэтийн бэлэг' },
 ];
 
 export const SectionIndicator: React.FC = () => {

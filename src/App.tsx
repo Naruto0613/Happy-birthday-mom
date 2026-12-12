@@ -28,7 +28,6 @@ import {
 import { OpeningHero } from './components/OpeningHero';
 import { LetterExperience } from './components/LetterExperience';
 import { PhotoGallerySection } from './components/PhotoGallerySection';
-import { FinalSurpriseSection } from './components/FinalSurpriseSection';
 import { CuratorDrawer } from './components/CuratorDrawer';
 
 export default function App() {
@@ -190,14 +189,6 @@ export default function App() {
     [updateConfig]
   );
 
-  const handleUploadFamilyPhoto = async (file: File) => {
-    const mediaId = await saveUploadedMediaBlob(file);
-    updateConfig((prev) => ({
-      ...prev,
-      finalSurprise: { ...prev.finalSurprise, familyPhotoUrl: mediaId },
-    }));
-  };
-
   const handleResetAll = async () => {
     stopMusic();
     resetSavedConfig();
@@ -248,17 +239,6 @@ export default function App() {
             onDeletePhoto={handleDeletePhoto}
           />
 
-          <FinalSurpriseSection
-            bloomImageUrl={config.finalSurprise.bloomImageUrl}
-            familyPhotoUrl={config.finalSurprise.familyPhotoUrl}
-            leadQuote={config.finalSurprise.leadQuote}
-            birthdayLine={config.finalSurprise.birthdayLine}
-            signature={config.finalSurprise.signature}
-            oneMoreThingLabel={config.finalSurprise.oneMoreThingLabel}
-            hiddenMessageTitle={config.finalSurprise.hiddenMessageTitle}
-            hiddenMessageBody={config.finalSurprise.hiddenMessageBody}
-            onUploadFamilyPhoto={(f) => void handleUploadFamilyPhoto(f)}
-          />
         </main>
 
         <footer className="bg-[#151311] text-[#EFE8DC]/65 border-t border-[#F8F5EF]/10 py-10 px-6 md:px-12">
